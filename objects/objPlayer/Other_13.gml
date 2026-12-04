@@ -41,14 +41,16 @@ player_gain_lives = function (num)
 
 /// @method player_damage
 /// @description Evaluates the player's condition after taking a hit.
-/// @param {Id.Instance} ind Instance to recoil from.
+/// @param {Id.Instance} ind Instance to recoil from, if applicable.
 player_damage = function (ind)
 {
 	// Abort if invulnerable
 	if (recovery_time > 0 or state == player_is_hurt or invincibility != noone) exit;
 	
+	var drop_rings = true;
 	if (shield != noone)
 	{
+		drop_rings = false;
 		audio_play_sfx(sfxHit);
 		instance_destroy(shield);
 		shield = noone;
@@ -57,13 +59,12 @@ player_damage = function (ind)
 	{
 		return player_perform(player_is_dead);
 	}
-	else player_drop_rings();
 	
 	// Recoil
 	player_perform(player_is_hurt);
 	y_speed = -4;
-	x_speed = 2 * sign(x - ind.x);
-	if (x_speed == 0) x_speed = 2;
+	x_speed = 2 * (sign(x - ind.x) | 1);
+	if (drop_rings) player_drop_rings();
 };
 
 /// @method player_drop_rings

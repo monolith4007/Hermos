@@ -162,8 +162,19 @@ function player_is_jumping(phase)
 					if (target_found) return player_perform(player_is_homing);
 					
 					jump_action = 2;
-					x_speed = 8 * image_xscale;
 					y_speed = 0;
+					
+					// Sonic 4-like behavior
+					if (sign(x_speed) == -image_xscale)
+					{
+						var boost = ceil(speed_cap * 0.5);
+						x_speed = abs(x_speed) < boost ? boost * image_xscale : x_speed * 0.5;
+					}
+					else
+					{
+						var boost = min(speed_cap, 6);
+						x_speed += (boost - min(abs(x_speed) * 0.5, boost)) * image_xscale;
+					}
 				}
 			}
 			
@@ -203,15 +214,14 @@ function player_is_homing(phase)
 		{
 			// Lock on
 			var dir = point_direction(x, y, objReticle.x, objReticle.y);
-			x_speed = lengthdir_x(12, dir);
-			y_speed = lengthdir_y(12, dir);
+			x_speed = lengthdir_x(16, dir);
+			y_speed = lengthdir_y(16, dir);
 			
 			// Move
 			player_move_in_air();
-			if (state_changed) exit;
 			
 			// Land
-			if (on_ground) return player_perform(player_is_running);
+			if (not state_changed and on_ground) return player_perform(player_is_running);
 			break;
 		}
 		case PHASE.EXIT:
