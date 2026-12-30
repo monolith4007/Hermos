@@ -1,11 +1,11 @@
-/// @description Move / Animate
+/// @description Behave
 if (not instance_in_view())
 {
 	instance_destroy();
 	exit;
 }
 
-// Move and collide on separate axes
+// Move and collide (resolve axes separately)
 var dx = gravity_cos * x_speed;
 var dy = gravity_sin * x_speed;
 x += dx;
@@ -39,5 +39,6 @@ if (ind != noone and not place_meeting(xprevious, yprevious, ind))
 }
 y_speed += 0.09375;
 
+// Animate
 image_speed -= 0.002;
-if (alarm[0] < 64) visible ^= 1;
+if (alarm[0] < 64) image_alpha = abs(dsin(alarm[0] * 12));

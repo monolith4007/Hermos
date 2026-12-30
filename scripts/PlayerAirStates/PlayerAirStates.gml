@@ -167,8 +167,8 @@ function player_is_jumping(phase)
 					// Sonic 4-like behavior
 					if (sign(x_speed) == -image_xscale)
 					{
-						var boost = ceil(speed_cap * 0.5);
-						x_speed = abs(x_speed) < boost ? boost * image_xscale : x_speed * 0.5;
+						var threshold = ceil(speed_cap * 0.5);
+						x_speed = abs(x_speed * 0.5) < threshold ? max(abs(x_speed), threshold) * image_xscale : x_speed * 0.5;
 					}
 					else
 					{
