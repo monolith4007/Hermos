@@ -17,11 +17,11 @@ switch (state)
 		if (band_offset > 0) band_offset = max(band_offset - enter_speed, 0);
 		
 		// Shift red banner to the right
-		// It's 112 pixels wide not accounting for the fold width, and we want it + the yellow band to stop simultaneously
-		if (band_offset < 112 + fold_width)
+		var banner_width = CAMERA_HEIGHT * 0.5;
+		if (band_offset < banner_width + fold_width)
 		{
-			banner_offset = min(banner_offset + enter_speed, 112);
-			if (banner_offset == 112) state = 1;
+			banner_offset = min(banner_offset + enter_speed, banner_width);
+			if (banner_offset == banner_width) state = 1;
 		}
 		break;
 	}
